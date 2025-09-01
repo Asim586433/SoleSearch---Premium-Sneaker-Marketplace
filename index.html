@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoleSearch - Premium Sneaker Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2F4F4F;
+            --accent: #FF6B35;
+            --dark: #1A1A1A;
+            --light: #F8F8F8;
+            --gray: #6B7280;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-weight: 800;
+            font-size: 24px;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #E55A2B;
+        }
+        
+        /* Page Container */
+        .page-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .page-container.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #3A5F5F 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+        
+        .app-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+        
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 24px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .badge:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 48px;
+            color: var(--primary);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+        
+        /* Sneaker Showcase */
+        .showcase {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .sneaker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        
+        .sneaker-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .sneaker-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .sneaker-image {
+            height: 200px;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .sneaker-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .sneaker-card:hover .sneaker-image img {
+            transform: scale(1.05);
+        }
+        
+        .sneaker-info {
+            padding: 20px;
+        }
+        
+        .sneaker-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .sneaker-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        
+        .testimonial-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-text::before {
+            content: """;
+            font-size: 60px;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .author-name {
+            font-weight: 600;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #3A5F5F 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 24px;
+        }
+        
+        .cta-section p {
+            margin-bottom: 32px;
+            opacity: 0.9;
+            font-size: 18px;
+        }
+        
+        /* Product Detail Page */
+        .product-detail {
+            padding: 40px 0;
+        }
+        
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .product-gallery {
+            position: relative;
+        }
+        
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background-color: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .thumbnail-container {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background-color: #f3f4f6;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        
+        .thumbnail.active {
+            border: 2px solid var(--accent);
+        }
+        
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info h1 {
+            font-size: 32px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        
+        .product-price {
+            font-size: 28px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .product-description {
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+        
+        .size-selector {
+            margin-bottom: 24px;
+        }
+        
+        .size-selector h3 {
+            margin-bottom: 12px;
+        }
+        
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .size-option {
+            width: 50px;
+            height: 40px;
+            border: 1px solid var(--gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .size-option:hover {
+            border-color: var(--accent);
+        }
+        
+        .size-option.selected {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .buy-now {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 2;
+        }
+        
+        .add-to-cart {
+            background-color: white;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        /* Marketplace Page */
+        .marketplace-filters {
+            background-color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .filter-group {
+            margin-bottom: 15px;
+        }
+        
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        
+        /* Cart Page */
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .cart-items {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            background-color: #f3f4f6;
+            overflow: hidden;
+        }
+        
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .cart-item-details {
+            flex: 1;
+        }
+        
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        
+        .remove-btn {
+            color: var(--error);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 20px;
+        }
+        
+        .cart-summary {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+        
+        .social-icon:hover {
+            background: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            nav ul {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .app-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .product-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">Sole<span>Search</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="marketplace">Marketplace</a></li>
+                    <li><a href="#" class="nav-link" data-page="releases">New Releases</a></li>
+                    <li><a href="#" class="nav-link" data-page="cart">Cart <span id="cart-count">(0)</span></a></li>
+                </ul>
+            </nav>
+            <button class="cta-button">Download App</button>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page-container active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Find. Buy. Sell. Authentic Sneakers.</h1>
+                <p>The ultimate marketplace for sneaker enthusiasts and collectors. Get access to rare drops, market data, and authentication services.</p>
+                <button class="cta-button">Explore Marketplace</button>
+                
+                <div class="app-badges">
+                    <div class="badge">
+                        <i class="fab fa-apple"></i>
+                        <div>
+                            <span>Download on the</span>
+                            <strong>App Store</strong>
+                        </div>
+                    </div>
+                    <div class="badge">
+                        <i class="fab fa-google-play"></i>
+                        <div>
+                            <span>GET IT ON</span>
+                            <strong>Google Play</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Why Choose SoleSearch?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>100% Authentic</h3>
+                        <p>Every item is verified by our team of experts to ensure authenticity and quality.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Market Data</h3>
+                        <p>Access real-time pricing data and market trends to make informed buying decisions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shipping-fast"></i></div>
+                        <h3>Fast Shipping</h3>
+                        <p>Get your sneakers delivered quickly with our premium shipping partners.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Buyer Protection</h3>
+                        <p>Your purchases are protected with our comprehensive buyer guarantee program.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sneaker Showcase -->
+        <section class="showcase">
+            <div class="container">
+                <h2 class="section-title">Trending Now</h2>
+                <div class="sneaker-grid">
+                    <div class="sneaker-card" data-id="1">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Nike Air Jordan 1">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Air Jordan 1 Retro High</h3>
+                            <p class="sneaker-price">$320</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="2">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Adidas Yeezy">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Adidas Yeezy Boost 350 V2</h3>
+                            <p class="sneaker-price">$280</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="3">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDd8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Nike Dunk">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Nike Dunk Low Retro</h3>
+                            <p class="sneaker-price">$210</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="4">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1605030753481-bb38b08c384a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NTJ8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="New Balance">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">New Balance 550</h3>
+                            <p class="sneaker-price">$190</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Users Say</h2>
+                <div class="testimonial-grid">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">SoleSearch has completely changed how I buy and sell sneakers. The authentication process is flawless and the market data is invaluable.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MJ</div>
+                            <div>
+                                <div class="author-name">Marcus J.</div>
+                                <div>Seasoned Collector</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">As a reseller, having access to real-time market data has increased my profits by 35%. This app is a game-changer for anyone in the sneaker business.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SK</div>
+                            <div>
+                                <div class="author-name">Sarah K.</div>
+                                <div>Professional Reseller</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">I've never felt more confident buying sneakers online. The authentication guarantee gives me peace of mind that I'm getting the real deal.</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">DT</div>
+                            <div>
+                                <div class="author-name">David T.</div>
+                                <div>Casual Enthusiast</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container cta-content">
+                <h2>Ready to Step Up Your Sneaker Game?</h2>
+                <p>Join thousands of sneaker enthusiasts who are already using SoleSearch to buy, sell, and trade authentic sneakers.</p>
+                <button class="cta-button">Download Now</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Product Detail Page -->
+    <div id="product-page" class="page-container">
+        <section class="product-detail">
+            <div class="container">
+                <button onclick="showPage('marketplace')" style="background: none; border: none; cursor: pointer; margin-bottom: 20px; color: var(--accent);">
+                    <i class="fas fa-arrow-left"></i> Back to Marketplace
+                </button>
+                
+                <div class="product-container">
+                    <div class="product-gallery">
+                        <div class="main-image">
+                            <img id="main-product-image" src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Nike Air Jordan 1">
+                        </div>
+                        <div class="thumbnail-container">
+                            <div class="thumbnail active" data-image="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60">
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Thumbnail 1">
+                            </div>
+                            <div class="thumbnail" data-image="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Thumbnail 2">
+                            </div>
+                            <div class="thumbnail" data-image="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDd8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60">
+                                <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDd8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Thumbnail 3">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <h1>Air Jordan 1 Retro High</h1>
+                        <div class="product-price">$320</div>
+                        <div class="product-description">
+                            <p>The Air Jordan 1 Retro High is a classic sneaker that needs no introduction. Originally released in 1985, this silhouette revolutionized basketball footwear and streetwear culture.</p>
+                            <p>This pair features the iconic color blocking with premium leather construction, offering both durability and style. The sneaker includes the classic Wings logo and Nike Air branding.</p>
+                        </div>
+                        
+                        <div class="size-selector">
+                            <h3>Select Size</h3>
+                            <div class="size-options">
+                                <div class="size-option">US 7</div>
+                                <div class="size-option">US 8</div>
+                                <div class="size-option">US 9</div>
+                                <div class="size-option selected">US 10</div>
+                                <div class="size-option">US 11</div>
+                                <div class="size-option">US 12</div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="buy-now">Buy Now</button>
+                            <button class="add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Marketplace Page -->
+    <div id="marketplace-page" class="page-container">
+        <section class="showcase">
+            <div class="container">
+                <h2 class="section-title">Sneaker Marketplace</h2>
+                
+                <div class="marketplace-filters">
+                    <div class="filter-grid">
+                        <div class="filter-group">
+                            <label for="brand-filter">Brand</label>
+                            <select id="brand-filter">
+                                <option value="all">All Brands</option>
+                                <option value="nike">Nike</option>
+                                <option value="adidas">Adidas</option>
+                                <option value="jordan">Jordan</option>
+                                <option value="new-balance">New Balance</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="size-filter">Size</label>
+                            <select id="size-filter">
+                                <option value="all">All Sizes</option>
+                                <option value="7">US 7</option>
+                                <option value="8">US 8</option>
+                                <option value="9">US 9</option>
+                                <option value="10">US 10</option>
+                                <option value="11">US 11</option>
+                                <option value="12">US 12</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="price-filter">Price Range</label>
+                            <select id="price-filter">
+                                <option value="all">All Prices</option>
+                                <option value="0-100">Under $100</option>
+                                <option value="100-200">$100 - $200</option>
+                                <option value="200-300">$200 - $300</option>
+                                <option value="300+">$300+</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="sort">Sort By</label>
+                            <select id="sort">
+                                <option value="newest">Newest</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="popular">Most Popular</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sneaker-grid">
+                    <div class="sneaker-card" data-id="1">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Nike Air Jordan 1">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Air Jordan 1 Retro High</h3>
+                            <p class="sneaker-price">$320</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="2">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Adidas Yeezy">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Adidas Yeezy Boost 350 V2</h3>
+                            <p class="sneaker-price">$280</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="3">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDd8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Nike Dunk">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Nike Dunk Low Retro</h3>
+                            <p class="sneaker-price">$210</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="4">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1605030753481-bb38b08c384a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NTJ8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="New Balance">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">New Balance 550</h3>
+                            <p class="sneaker-price">$190</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="5">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MjB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Nike Air Force">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Nike Air Force 1 '07</h3>
+                            <p class="sneaker-price">$110</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="6">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1604671367394-6b8fb3e9316c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MzJ8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Converse">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Converse Chuck Taylor All Star</h3>
+                            <p class="sneaker-price">$65</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="7">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NDF8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Jordan 4">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Air Jordan 4 Retro</h3>
+                            <p class="sneaker-price">$310</p>
+                        </div>
+                    </div>
+                    <div class="sneaker-card" data-id="8">
+                        <div class="sneaker-image">
+                            <img src="https://images.unsplash.com/photo-1584735175097-719d848f8449?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NjR8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Adidas Superstar">
+                        </div>
+                        <div class="sneaker-info">
+                            <h3 class="sneaker-name">Adidas Superstar</h3>
+                            <p class="sneaker-price">$100</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart-page" class="page-container">
+        <section class="showcase">
+            <div class="container">
+                <h2 class="section-title">Your Cart</h2>
+                
+                <div class="cart-container">
+                    <div class="cart-items">
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8c25lYWtlcnN8ZW58MHx8MHx8&auto=format&fit=crop&w=500&q=60" alt="Nike Air Jordan 1">
+                            </div>
+                            <div class="cart-item-details">
+                                <h3 class="cart-item-name">Air Jordan 1 Retro High</h3>
+                                <p class="cart-item-price">$320</p>
+                                <p>Size: US 10</p>
+                                <div class="cart-item-actions">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn">-</button>
+                                        <span>1</span>
+                                        <button class="quantity-btn">+</button>
+                                    </div>
+                                    <button class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8MTB8fHNuZWFrZXJzfGVufDB8fDB8fA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Adidas Yeezy">
+                            </div>
+                            <div class="cart-item-details">
+                                <h3 class="cart-item-name">Adidas Yeezy Boost 350 V2</h3>
+                                <p class="cart-item-price">$280</p>
+                                <p>Size: US 9</p>
+                                <div class="cart-item-actions">
+                                    <div class="quantity-selector">
+                                        <button class="quantity-btn">-</button>
+                                        <span>1</span>
+                                        <button class="quantity-btn">+</button>
+                                    </div>
+                                    <button class="remove-btn"><i class="fas fa-trash"></i> Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        
+                        <div class="summary-item">
+                            <span>Subtotal</span>
+                            <span>$600.00</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Shipping</span>
+                            <span>$15.00</span>
+                        </div>
+                        
+                        <div class="summary-item">
+                            <span>Tax</span>
+                            <span>$48.00</span>
+                        </div>
+                        
+                        <div class="summary-total">
+                            <span>Total</span>
+                            <span>$663.00</span>
+                        </div>
+                        
+                        <button class="cta-button" style="width: 100%; margin-top: 20px;">Proceed to Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>SoleSearch</h3>
+                    <p>The premier marketplace for authentic sneakers, providing market data and authentication services.</p>
+                    <div class="social-links">
+                        <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                        <div class="social-icon"><i class="fab fa-twitter"></i></div>
+                        <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                        <div class="social-icon"><i class="fab fa-youtube"></i></div>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Authentication Process</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 SoleSearch. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`${pageId}-page`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                showPage(page);
+            });
+        });
+        
+        // Product card clicks
+        document.querySelectorAll('.sneaker-card').forEach(card => {
+            card.addEventListener('click', function() {
+                showPage('product');
+            });
+        });
+        
+        // Thumbnail selection
+        document.querySelectorAll('.thumbnail').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                document.querySelectorAll('.thumbnail').forEach(t => {
+                    t.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const newImage = this.getAttribute('data-image');
+                document.getElementById('main-product-image').src = newImage;
+            });
+        });
+        
+        // Size selection
+        document.querySelectorAll('.size-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.size-option').forEach(o => {
+                    o.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            });
+        });
+        
+        // Add to cart functionality
+        const addToCartBtn = document.querySelector('.add-to-cart');
+        const cartCount = document.getElementById('cart-count');
+        let count = 0;
+        
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener('click', function() {
+                count++;
+                cartCount.textContent = `(${count})`;
+                alert('Item added to cart!');
+            });
+        }
+        
+        // Buy now functionality
+        const buyNowBtn = document.querySelector('.buy-now');
+        
+        if (buyNowBtn) {
+            buyNowBtn.addEventListener('click', function() {
+                showPage('cart');
+            });
+        }
+        
+        // Quantity buttons
+        document.querySelectorAll('.quantity-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const quantityElement = this.parentElement.querySelector('span');
+                let quantity = parseInt(quantityElement.textContent);
+                
+                if (this.textContent === '+') {
+                    quantity++;
+                } else if (this.textContent === '-' && quantity > 1) {
+                    quantity--;
+                }
+                
+                quantityElement.textContent = quantity;
+            });
+        });
+        
+        // Remove item buttons
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.closest('.cart-item').remove();
+            });
+        });
+    </script>
+</body>
+</html>
